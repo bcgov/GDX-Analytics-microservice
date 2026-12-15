@@ -74,10 +74,11 @@ def setup(dir='logs', minLevel=logging.INFO):
     logger = logging.getLogger()
     logger.setLevel(logging.DEBUG)
 
-    # Create the log filename based on caller filename
+    # Derive the log filename from the calling module's __file__ path
     frame = inspect.stack()[1]
     module = inspect.getmodule(frame[0])
-    file_name = module.__file__.replace('.py', '.log')
+    # Keep only the filename and replace its extension with .log
+    file_name = os.path.splitext(os.path.basename(module.__file__))[0] + '.log'
 
     # Validate the given directory.
     dir = os.path.normpath(dir)
